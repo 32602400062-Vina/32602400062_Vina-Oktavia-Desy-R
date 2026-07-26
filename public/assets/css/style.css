@@ -1,0 +1,360 @@
+/* =========================================================
+   PORTFOLIO MAHASISWA - STYLESHEET
+   Praktikum Web Programming - Modul 3
+   ========================================================= */
+
+/* ---------- 1. CSS VARIABLES (Design Tokens) ---------- */
+:root {
+  --color-primary: #1f2937;      /* navy/charcoal header & footer */
+  --color-primary-dark: #111827;
+  --color-accent: #f0a94e;       /* aksen oranye/gold (garis atas) */
+  --color-accent-dark: #d98c2b;
+  --color-bg: #f4f5f7;           /* background halaman */
+  --color-surface: #ffffff;      /* background kartu/konten */
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+
+  --font-base: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- 2. RESET & BASE ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Garis aksen oranye di paling atas, seperti pada rancangan awal */
+.top-accent-bar {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-dark));
+}
+
+/* ---------- 3. HEADER ---------- */
+.site-header {
+  background-color: var(--color-primary);
+  color: #fff;
+  text-align: center;
+  padding: var(--space-4) var(--space-2) var(--space-3);
+}
+
+.site-header h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.site-header p.subtitle {
+  margin-top: var(--space-1);
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  font-weight: 300;
+}
+
+/* ---------- 4. NAVIGASI TAB ---------- */
+.site-nav {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: var(--space-2) var(--space-1);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-nav a:hover {
+  color: var(--color-accent-dark);
+}
+
+.site-nav a.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ---------- 5. MAIN CONTENT ---------- */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: var(--space-4) auto;
+  padding: 0 var(--space-2);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-4);
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-1);
+}
+
+.card hr {
+  border: none;
+  border-top: 2px solid var(--color-accent);
+  width: 60px;
+  margin: var(--space-1) 0 var(--space-3);
+}
+
+/* ---------- 6. TABEL PROFIL -> jadi grid responsive ---------- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  row-gap: var(--space-2);
+  column-gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.profile-grid dt {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.profile-grid dt::after {
+  content: "";
+}
+
+.profile-grid dd {
+  color: var(--color-text-muted);
+  position: relative;
+  padding-left: var(--space-2);
+}
+
+.profile-grid dd::before {
+  content: ":";
+  position: absolute;
+  left: 0;
+  color: var(--color-text-muted);
+}
+
+.profile-bio {
+  background-color: var(--color-bg);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  font-size: 0.97rem;
+}
+
+/* ---------- 6b. SKILL & PENGALAMAN (v_skill.php) ---------- */
+.skill-block {
+  margin-bottom: var(--space-4);
+}
+
+.skill-block:last-child {
+  margin-bottom: 0;
+}
+
+.skill-block h3 {
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+/* daftar skill jadi baris "pill" berbayang tipis */
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.skill-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  background-color: var(--color-bg);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.95rem;
+}
+
+.skill-level {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+  background-color: #fdf0dd;
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* daftar pengalaman project jadi kartu bernomor */
+.project-list {
+  list-style: none;
+  counter-reset: project-counter;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-list li {
+  counter-increment: project-counter;
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-2) var(--space-2) 3rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.project-list li::before {
+  content: counter(project-counter);
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-2);
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-list li strong {
+  display: block;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.project-list li p {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- 7. FOOTER ---------- */
+.site-footer {
+  background-color: var(--color-primary);
+  color: #cbd5e1;
+  text-align: center;
+  padding: var(--space-2);
+  font-size: 0.85rem;
+  margin-top: var(--space-4);
+}
+
+/* =========================================================
+   8. RESPONSIVE BREAKPOINTS
+   Mobile-first tapi disini kita override dari desktop ke bawah
+   ========================================================= */
+
+/* TABLET (<= 768px) */
+@media (max-width: 768px) {
+  .main-content {
+    margin: var(--space-3) auto;
+  }
+
+  .card {
+    padding: var(--space-3);
+  }
+
+  .site-nav ul {
+    gap: var(--space-1);
+  }
+}
+
+/* MOBILE (<= 480px) */
+@media (max-width: 480px) {
+  .site-header {
+    padding: var(--space-3) var(--space-1) var(--space-2);
+  }
+
+  .site-nav a {
+    padding: var(--space-1);
+    font-size: 0.85rem;
+  }
+
+  .card {
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+  }
+
+  /* Grid profil ditumpuk vertikal di layar kecil */
+  .profile-grid {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-1);
+  }
+
+  .profile-grid dt {
+    margin-top: var(--space-1);
+  }
+
+  .profile-grid dd {
+    padding-left: 0;
+  }
+
+  .profile-grid dd::before {
+    content: "";
+  }
+
+  .skill-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-list li {
+    padding-left: 2.6rem;
+  }
+
+  .project-list li::before {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.72rem;
+  }
+}
